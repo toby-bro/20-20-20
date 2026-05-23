@@ -1,0 +1,7 @@
+[Unit]
+Description=20-20-20 eye break popup
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/20-20-20-tick.sh -v

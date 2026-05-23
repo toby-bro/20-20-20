@@ -1,0 +1,26 @@
+// Drop-in snippets for ~/.config/waybar/config.jsonc.
+//
+// 1. ADD this module definition somewhere in the top-level object:
+// NOTE: waybar's exec doesn't reliably expand $HOME — use the absolute path.
+"custom/eyebreak": {
+    "exec": "/home/YOUR_USER/.local/bin/waybar-20-20-20-status.sh",
+    "return-type": "json",
+    "interval": 30,
+    "signal": 8,
+    "on-click": "/home/YOUR_USER/.local/bin/20-20-20-toggle.sh"
+},
+
+// 2. REPLACE the existing "idle_inhibitor" block with this one
+//    (the previous eye icons move to custom/eyebreak; idle_inhibitor gets Zzz):
+"idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+        "activated": "󰒲",
+        "deactivated": "󰽥"
+    }
+},
+
+// 3. ADD "custom/eyebreak" to the "modules" array of "group/utility"
+//    (right next to "idle_inhibitor"), e.g.:
+//        "custom/eyebreak",
+//        "idle_inhibitor"

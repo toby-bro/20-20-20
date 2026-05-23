@@ -1,0 +1,14 @@
+[Unit]
+Description=Trigger 20-20-20 eye break every 20 minutes
+
+[Timer]
+# First fire 20 min after the timer is started (i.e. after login / sway start).
+OnActiveSec=20min
+# Then every 20 min from the previous run.
+OnUnitActiveSec=20min
+# Don't catch up after suspend — skip missed shots, fire on next interval.
+AccuracySec=10s
+Persistent=false
+
+[Install]
+WantedBy=default.target

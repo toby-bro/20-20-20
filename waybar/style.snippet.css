@@ -1,0 +1,13 @@
+/* Optional: append to ~/.config/waybar/style.css */
+
+#custom-eyebreak {
+    padding: 0 8px;
+}
+
+#custom-eyebreak.active {
+    color: #d6a35a; /* warm yellow */
+}
+
+#custom-eyebreak.paused {
+    color: #7a7a7a; /* muted when paused */
+}
